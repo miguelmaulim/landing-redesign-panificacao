@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lider Pan RP — Pão fresco todo dia, direto da fábrica pro seu balcão</title>
+<meta name="description" content="Fábrica de pães para lanches em Ribeirão Preto desde 1991. Hambúrguer, hot dog, francês, brioche e food service para lanchonetes, hamburguerias e mercados. Peça pelo WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brown: { 950:'#150C06', 900:'#1F140A', 800:'#2B1C0E', 700:'#3C2814' },
+          gold:  { 300:'#F0D49C', 400:'#E8BE72', 500:'#D8A13B', 600:'#B87F22' },
+          cream: { 50:'#FBF3E4', 100:'#F3E4C9' },
+          ink: '#241708',
+          wa: { DEFAULT:'#0E6F3A', dark:'#0A5A2F' },
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown-950:#150C06;
+    --brown-900:#1F140A;
+    --brown-800:#2B1C0E;
+    --brown-700:#3C2814;
+    --gold-300:#F0D49C;
+    --gold-400:#E8BE72;
+    --gold-500:#D8A13B;
+    --gold-600:#B87F22;
+    --cream-50:#FBF3E4;
+    --cream-100:#F3E4C9;
+    --ink:#241708;
+    --wa:#0E6F3A;
+    --wa-dark:#0A5A2F;
+  }
+  * { font-family:'Inter',sans-serif; }
+  .font-display{ font-family:'Fraunces',serif; }
+  body{ background:var(--cream-50); color:var(--ink); }
+
+  .hero-glow{
+    background:
+      radial-gradient(ellipse 70% 55% at 78% 15%, rgba(216,161,59,0.30) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 10% 100%, rgba(216,161,59,0.14) 0%, transparent 60%),
+      var(--brown-950);
+  }
+  .dark-glow{
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 0%, rgba(216,161,59,0.16) 0%, transparent 65%),
+      var(--brown-950);
+  }
+  .noise::after{
+    content:'';
+    position:absolute; inset:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity:0.5;
+  }
+
+  .ticket{
+    background: var(--cream-50);
+    border: 1px solid rgba(36,23,8,0.10);
+    box-shadow: 0 10px 24px -14px rgba(21,12,6,0.35);
+  }
+  .ticket::before{
+    content:'';
+    position:absolute; left:-7px; top:50%; transform:translateY(-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:var(--brown-950);
+  }
+  .ticket::after{
+    content:'';
+    position:absolute; right:-7px; top:50%; transform:translateY(-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:var(--brown-950);
+  }
+
+  details summary::-webkit-details-marker{ display:none; }
+  details[open] .faq-chevron{ transform:rotate(180deg); }
+  .faq-chevron{ transition:transform .2s ease; }
+  details summary{ cursor:pointer; }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .card-hover{ transition: transform .25s ease, box-shadow .25s ease; }
+  .card-hover:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(21,12,6,0.35); }
+
+  ::selection{ background:var(--gold-400); color:var(--ink); }
+
+  .dashed-placeholder{
+    border: 1.5px dashed rgba(232,190,114,0.45);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ══════════════════════════════════════════
+     MOBILE STICKY CTA
+══════════════════════════════════════════ -->
+<div class="fixed bottom-0 left-0 right-0 z-50 md:hidden p-3 bg-brown-950/95 backdrop-blur border-t border-white/10">
+  <a href="https://wa.me/5516991628314?text=Ola!%20Vim%20pelo%20site%20da%20Lider%20Pan%20e%20quero%20fazer%20um%20pedido%20de%20paes%20para%20minha%20lanchonete."
+     class="bg-wa flex items-center justify-center gap-2 w-full text-white font-bold py-3.5 rounded-xl text-sm">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.2.8.9-3.1-.2-.3C3.9 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+    Falar no WhatsApp agora
+  </a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="sticky top-0 z-40 bg-brown-950/90 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 py-4 flex items-center justify-between">
+    <a href="#topo" class="flex items-center gap-3">
+      <span class="bg-gold-500 rounded-lg px-2.5 py-1.5 flex items-center">
+        <img src="logo-lider-pan-wordmark-transparente.png" alt="Lider Pan" class="h-6 md:h-7 w-auto">
+      </span>
+      <span class="hidden sm:inline text-[11px] uppercase tracking-[0.18em] text-white/60">Pães para lanches</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm text-white/70">
+      <a href="#diferenciais" class="hover:text-gold-300 transition">Diferenciais</a>
+      <a href="#como-funciona" class="hover:text-gold-300 transition">Como funciona</a>
+      <a href="#produtos" class="hover:text-gold-300 transition">Produtos</a>
+      <a href="#faq" class="hover:text-gold-300 transition">Dúvidas</a>
+      <a href="#contato" class="hover:text-gold-300 transition">Contato</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="tel:+551632375335" class="hidden lg:flex items-center gap-1.5 text-sm text-white/60 hover:text-gold-300 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (16) 3237-5335
+      </a>
+      <a href="https://wa.me/5516991628314?text=Ola!%20Vim%20pelo%20site%20da%20Lider%20Pan%20e%20quero%20fazer%20um%20pedido%20de%20paes%20para%20minha%20lanchonete."
+         class="bg-wa hover:bg-wa-dark text-white text-sm font-semibold px-4 py-2.5 rounded-full items-center gap-2 hidden sm:flex transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.2.8.9-3.1-.2-.3C3.9 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://wa.me/5516991628314" class="sm:hidden bg-wa text-white p-2.5 rounded-full">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="topo" class="relative overflow-hidden hero-glow noise">
+  <img src="simbolo-p-trigo-transparente.png" alt="" aria-hidden="true" class="absolute -bottom-16 -right-16 w-[420px] opacity-[0.07] pointer-events-none select-none">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 pt-14 pb-20 md:pt-20 md:pb-28 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center relative z-10">
+
+    <div>
+      <div class="inline-flex items-center gap-2 bg-white/5 border border-gold-500/30 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+        <span class="text-xs font-semibold text-gold-300 uppercase tracking-wide">Fábrica de pães para lanches · Ribeirão Preto e região</span>
+      </div>
+
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] text-cream-50 mb-6">
+        Pão fresco todo dia,<br>
+        direto da fábrica<br>
+        <span class="text-gold-400">pro seu balcão.</span>
+      </h1>
+
+      <p class="text-white/65 text-lg leading-relaxed max-w-xl mb-8">
+        Há mais de 35 anos fornecendo pão de hambúrguer, hot dog, francês e brioche para lanchonetes, hamburguerias, mercados e food service de Ribeirão Preto e região.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-10">
+        <a href="https://wa.me/5516991628314?text=Ola!%20Vim%20pelo%20site%20da%20Lider%20Pan%20e%20quero%20fazer%20um%20pedido%20de%20paes%20para%20minha%20lanchonete."
+           class="bg-wa hover:bg-wa-dark transition text-white font-bold px-7 py-4 rounded-xl flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.2.8.9-3.1-.2-.3C3.9 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+          Pedir pelo WhatsApp
+        </a>
+        <a href="#produtos" class="border border-gold-500/50 hover:bg-white/5 transition text-gold-300 font-semibold px-7 py-4 rounded-xl flex items-center justify-center gap-2">
+          Ver produtos e preços
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5">
+        <span class="text-xs font-medium text-white/60 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">Desde 1991</span>
+        <span class="text-xs font-medium text-white/60 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">Fábrica própria</span>
+        <span class="text-xs font-medium text-white/60 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">2 linhas de produção</span>
+        <span class="text-xs font-medium text-white/60 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">Entrega própria</span>
+      </div>
+    </div>
+
+    <!-- Product tag cards mockup -->
+    <div class="relative hidden lg:block h-[420px]">
+      <div class="absolute -top-6 right-2 w-52 h-60 rounded-2xl overflow-hidden shadow-2xl rotate-6 border-4 border-cream-50">
+        <img src="foto-saco-de-pao.png" alt="Pacote de pão de hambúrguer Lider Pan" class="w-full h-full object-cover">
+      </div>
+      <div class="ticket absolute top-2 left-6 w-72 rounded-xl px-6 py-5 -rotate-6">
+        <p class="text-[11px] uppercase tracking-wide text-brown-700 font-bold mb-1">Pão de Hambúrguer</p>
+        <p class="font-display text-lg font-semibold text-ink">Gourmet 110g · 4un</p>
+        <p class="text-2xl font-display font-bold text-ink mt-1">R$ 10,65</p>
+      </div>
+      <div class="ticket absolute top-40 right-2 w-72 rounded-xl px-6 py-5 rotate-3 z-10">
+        <p class="text-[11px] uppercase tracking-wide text-brown-700 font-bold mb-1">Pão de Brioche</p>
+        <p class="font-display text-lg font-semibold text-ink">Mix Gergelim 60g · 6un</p>
+        <p class="text-2xl font-display font-bold text-ink mt-1">R$ 13,65</p>
+      </div>
+      <div class="ticket absolute bottom-2 left-10 w-72 rounded-xl px-6 py-5 -rotate-2">
+        <p class="text-[11px] uppercase tracking-wide text-brown-700 font-bold mb-1">Pão Francês</p>
+        <p class="font-display text-lg font-semibold text-ink">Redondo 80g · 6un</p>
+        <p class="text-2xl font-display font-bold text-ink mt-1">R$ 11,40</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════ -->
+<section class="bg-brown-900 border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="text-center reveal">
+      <p class="font-display text-4xl font-bold text-gold-400">35+</p>
+      <p class="text-white/50 text-sm mt-1">anos de tradição</p>
+    </div>
+    <div class="text-center reveal">
+      <p class="font-display text-4xl font-bold text-gold-400">2</p>
+      <p class="text-white/50 text-sm mt-1">linhas de produção</p>
+    </div>
+    <div class="text-center reveal">
+      <p class="font-display text-4xl font-bold text-gold-400">20+</p>
+      <p class="text-white/50 text-sm mt-1">itens entre pães e food service</p>
+    </div>
+    <div class="text-center reveal">
+      <p class="font-display text-4xl font-bold text-gold-400">100%</p>
+      <p class="text-white/50 text-sm mt-1">fábrica própria</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DIFERENCIAIS
+══════════════════════════════════════════ -->
+<section id="diferenciais" class="bg-cream-50 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="max-w-2xl mb-14 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-brown-700 mb-3">Por que a Lider Pan</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-ink">O parceiro certo pra quem vive de servir bem todo dia</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card-hover bg-white rounded-2xl p-7 border border-ink/5 reveal">
+        <div class="w-12 h-12 rounded-xl bg-brown-950 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 12h.01M15 12h.01M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-ink mb-2">Fábrica própria e industrial</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Da massa à embalagem, tudo acontece dentro da nossa própria estrutura — sem intermediário, sem variação de fornecedor.</p>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-7 border border-ink/5 reveal">
+        <div class="w-12 h-12 rounded-xl bg-brown-950 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-ink mb-2">Duas linhas de produção</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Uma equipe e um forno só pra massa doce, outro só pra massa salgada. Mais padrão, mais consistência em cada fornada.</p>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-7 border border-ink/5 reveal">
+        <div class="w-12 h-12 rounded-xl bg-brown-950 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v4H4zM4 12h7v8H4zM13 12h7v4h-7zM13 18h7v2h-7z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-ink mb-2">Cardápio completo num fornecedor só</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Hambúrguer, hot dog, francês, brioche e australiano — do dia a dia ao gourmet — além de molhos, bacon e embalagens.</p>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-7 border border-ink/5 reveal">
+        <div class="w-12 h-12 rounded-xl bg-brown-950 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.2.8.9-3.1-.2-.3C3.9 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-ink mb-2">Pedido sem burocracia</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Manda a lista pelo WhatsApp, com tabela de preço transparente. Sem letra miúda, sem enrolação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     COMO FUNCIONA
+══════════════════════════════════════════ -->
+<section id="como-funciona" class="dark-glow relative py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 relative z-10">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Como funciona</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-cream-50">Do pedido à entrega, em três passos</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 md:gap-6 relative">
+      <div class="hidden md:block absolute top-8 left-[16.5%] right-[16.5%] h-px bg-gold-500/20"></div>
+
+      <div class="reveal">
+        <div class="w-16 h-16 rounded-full bg-brown-800 border border-gold-500/30 flex items-center justify-center font-display text-2xl font-bold text-gold-400 mb-6 relative z-10">1</div>
+        <h3 class="font-display font-bold text-xl text-cream-50 mb-2">Você manda sua lista</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Pelo WhatsApp, com a quantidade e o tipo de pão que sua loja precisa nessa semana.</p>
+      </div>
+      <div class="reveal">
+        <div class="w-16 h-16 rounded-full bg-brown-800 border border-gold-500/30 flex items-center justify-center font-display text-2xl font-bold text-gold-400 mb-6 relative z-10">2</div>
+        <h3 class="font-display font-bold text-xl text-cream-50 mb-2">A gente produz fresquinho</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Separado e embalado dentro da nossa própria fábrica, com controle de qualidade em cada linha de produção.</p>
+      </div>
+      <div class="reveal">
+        <div class="w-16 h-16 rounded-full bg-brown-800 border border-gold-500/30 flex items-center justify-center font-display text-2xl font-bold text-gold-400 mb-6 relative z-10">3</div>
+        <h3 class="font-display font-bold text-xl text-cream-50 mb-2">Entregamos na sua porta</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Direto na sua lanchonete, hamburgueria ou mercado, no prazo combinado com a nossa equipe.</p>
+      </div>
+    </div>
+
+    <div class="relative rounded-2xl overflow-hidden mt-14 reveal">
+      <img src="foto-caminhao-entrega.png" alt="Caminhão de entrega própria da Lider Pan" class="w-full h-48 md:h-64 object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-brown-950/85 via-brown-950/20 to-transparent flex items-center">
+        <p class="text-cream-50 font-display font-semibold text-lg md:text-xl p-6 max-w-xs">Entrega própria, direto na sua loja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRODUTOS
+══════════════════════════════════════════ -->
+<section id="produtos" class="bg-cream-50 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="max-w-2xl mb-14 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-brown-700 mb-3">Produtos</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-ink mb-4">O pão que sua lanchonete pode contar todo dia</h2>
+      <p class="text-ink/70 text-lg">Linha completa pra hambúrguer, hot dog, francês e brioche — do tamanho padrão ao gourmet. Preços de exemplo abaixo; tabela completa com todos os tamanhos direto no WhatsApp.</p>
+    </div>
+
+    <!-- Pães -->
+    <div class="mb-6 reveal">
+      <h3 class="font-display font-bold text-xl text-ink mb-5 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold-500"></span> Pães para lanche
+      </h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Pão de Hambúrguer</p><p class="text-ink/70 text-xs mt-0.5">90g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 8,55</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Hambúrguer Gourmet</p><p class="text-ink/70 text-xs mt-0.5">110g · 4un</p></div>
+          <p class="font-display font-bold text-ink">R$ 10,65</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Hambúrguer Gergelim</p><p class="text-ink/70 text-xs mt-0.5">90g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 11,30</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Pão de Hot Dog</p><p class="text-ink/70 text-xs mt-0.5">90g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 8,55</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Hot Dog Americano</p><p class="text-ink/70 text-xs mt-0.5">60g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 9,40</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Pão Francês</p><p class="text-ink/70 text-xs mt-0.5">100g · 4un</p></div>
+          <p class="font-display font-bold text-ink">R$ 6,25</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Francês Redondo</p><p class="text-ink/70 text-xs mt-0.5">80g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 11,40</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Pão de Brioche</p><p class="text-ink/70 text-xs mt-0.5">60g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 11,20</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Brioche Mix Gergelim</p><p class="text-ink/70 text-xs mt-0.5">60g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 13,65</p>
+        </div>
+        <div class="bg-white rounded-xl border border-ink/8 px-5 py-4 flex items-center justify-between card-hover">
+          <div><p class="font-semibold text-ink text-sm">Pão Australiano</p><p class="text-ink/70 text-xs mt-0.5">60g · 6un</p></div>
+          <p class="font-display font-bold text-ink">R$ 10,30</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Food service -->
+    <div class="mt-14 reveal">
+      <h3 class="font-display font-bold text-xl text-ink mb-5 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold-500"></span> Food service — pra completar sua cozinha
+      </h3>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bg-brown-950 rounded-2xl p-6">
+          <svg class="w-7 h-7 text-gold-400 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v6m0 0c-3 0-6 2-6 7 0 4 2.5 7 6 7s6-3 6-7c0-5-3-7-6-7z"/></svg>
+          <p class="font-display font-bold text-cream-100 mb-1">Molhos e maionese</p>
+          <p class="text-white/50 text-sm">Heinz, Cepera, D'ajuda e Predilecta — em sachês ou refil, do ketchup ao barbecue.</p>
+        </div>
+        <div class="bg-brown-950 rounded-2xl p-6">
+          <svg class="w-7 h-7 text-gold-400 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <p class="font-display font-bold text-cream-100 mb-1">Bacon fatiado</p>
+          <p class="text-white/50 text-sm">Papada e pernil, marcas Mister Beef, Conquista e Sabor Mineiro, em pacotes de 1kg a 2kg.</p>
+        </div>
+        <div class="bg-brown-950 rounded-2xl p-6">
+          <svg class="w-7 h-7 text-gold-400 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <p class="font-display font-bold text-cream-100 mb-1">Embalagens</p>
+          <p class="text-white/50 text-sm">Saco kraft (P, M, G), papel acoplado e embalagem leitoso, em vários tamanhos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex justify-center reveal">
+      <a href="https://wa.me/5516991628314?text=Ola!%20Quero%20receber%20a%20tabela%20completa%20de%20precos%20e%20produtos%20da%20Lider%20Pan."
+         class="bg-brown-950 hover:bg-brown-900 transition text-cream-50 font-bold px-8 py-4 rounded-xl inline-flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 0l-3.5 3.5M12 8l3.5 3.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Quero a tabela completa de preços
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONFIANÇA / QUEM COMPRA
+══════════════════════════════════════════ -->
+<section id="clientes" class="bg-brown-900 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="max-w-2xl mb-14 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Quem compra da Lider Pan</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-cream-50">Fornecimento pensado pra quem serve todo dia</h2>
+    </div>
+
+    <div class="relative rounded-2xl overflow-hidden mb-14 reveal">
+      <img src="foto-fachada-loja.png" alt="Fachada da loja da fábrica Lider Pan" class="w-full h-56 md:h-72 object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-brown-950/90 via-brown-950/10 to-transparent flex items-end">
+        <p class="text-cream-50 text-sm md:text-base font-medium p-6">Loja da fábrica aberta ao público — o ponto de venda direto da Lider Pan.</p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+      <div class="bg-brown-800 rounded-2xl p-6 text-center reveal">
+        <svg class="w-8 h-8 text-gold-400 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V9l4-4h8l4 4v12M9 21v-6h6v6"/></svg>
+        <p class="font-display font-semibold text-cream-100">Lanchonetes</p>
+      </div>
+      <div class="bg-brown-800 rounded-2xl p-6 text-center reveal">
+        <svg class="w-8 h-8 text-gold-400 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16l-1.5 7h-13L4 13zM6 13a6 6 0 1112 0"/></svg>
+        <p class="font-display font-semibold text-cream-100">Hamburguerias</p>
+      </div>
+      <div class="bg-brown-800 rounded-2xl p-6 text-center reveal">
+        <svg class="w-8 h-8 text-gold-400 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1-5h16l1 5M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M3 9h18M9 13a2 2 0 104 0"/></svg>
+        <p class="font-display font-semibold text-cream-100">Mercados</p>
+      </div>
+      <div class="bg-brown-800 rounded-2xl p-6 text-center reveal">
+        <svg class="w-8 h-8 text-gold-400 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>
+        <p class="font-display font-semibold text-cream-100">Food service</p>
+      </div>
+    </div>
+
+    <div class="dashed-placeholder rounded-2xl p-8 text-center reveal">
+      <p class="text-gold-300/70 text-sm italic max-w-xl mx-auto">"Espaço reservado para depoimentos reais de clientes — nome do negócio, foto e a frase de quem já compra da Lider Pan toda semana."</p>
+      <p class="text-white/60 text-xs mt-3 uppercase tracking-wide">Em captação</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BASTIDORES / VÍDEO
+══════════════════════════════════════════ -->
+<section id="bastidores" class="bg-cream-50 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-brown-700 mb-3">Bastidores</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-ink mb-5">Veja como o seu pão é feito</h2>
+      <p class="text-ink/70 text-lg leading-relaxed mb-6">Duas linhas de produção, fornos próprios e uma equipe que separa e embala cada pedido com cuidado — do jeito que quem compra de verdade gosta de ver.</p>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-gold-500 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-ink/70 text-sm">Massa doce e massa salgada com fornos e equipes separados</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-gold-500 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-ink/70 text-sm">Embalamento cuidadoso, pronto pra estocar no seu balcão</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-gold-500 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-ink/70 text-sm">Estoque próprio de farinha e pães, sem depender de terceiros</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl overflow-hidden shadow-lg aspect-[3/4]">
+          <img src="foto-uniforme-equipe.png" alt="Equipe da Lider Pan uniformizada dentro da fábrica" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] mt-8">
+          <img src="foto-pao-closeup.png" alt="Pão fresco Lider Pan em detalhe" class="w-full h-full object-cover">
+        </div>
+      </div>
+      <div class="dashed-placeholder rounded-xl px-5 py-3 mt-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-brown-950 flex items-center justify-center flex-shrink-0">
+          <svg class="w-3.5 h-3.5 text-gold-400 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <p class="text-ink/70 text-xs">Vídeo dos bastidores em produção — espaço reservado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+<section id="faq" class="bg-brown-900 py-20 md:py-28">
+  <div class="max-w-4xl mx-auto px-5 md:px-10">
+    <div class="mb-14 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Dúvidas frequentes</p>
+      <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-cream-50">Perguntas de quem já pensa em comprar</h2>
+    </div>
+
+    <div class="space-y-3 reveal">
+      <details class="bg-brown-800 rounded-xl px-6 py-2 group">
+        <summary class="flex items-center justify-between py-4 font-display font-semibold text-cream-100">
+          Qual o pedido mínimo?
+          <svg class="faq-chevron w-5 h-5 text-gold-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="text-white/55 text-sm leading-relaxed pb-5">Depende do tipo de negócio e da região — atendemos desde pedidos pontuais até fornecimento fixo semanal. Confirme a condição pro seu caso direto pelo WhatsApp.</p>
+      </details>
+
+      <details class="bg-brown-800 rounded-xl px-6 py-2 group">
+        <summary class="flex items-center justify-between py-4 font-display font-semibold text-cream-100">
+          Vocês entregam em toda Ribeirão Preto e região?
+          <svg class="faq-chevron w-5 h-5 text-gold-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="text-white/55 text-sm leading-relaxed pb-5">Sim, atendemos Ribeirão Preto e cidades da região. Confirme sua praça de entrega pelo WhatsApp antes do primeiro pedido.</p>
+      </details>
+
+      <details class="bg-brown-800 rounded-xl px-6 py-2 group">
+        <summary class="flex items-center justify-between py-4 font-display font-semibold text-cream-100">
+          Qual o prazo de entrega?
+          <svg class="faq-chevron w-5 h-5 text-gold-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="text-white/55 text-sm leading-relaxed pb-5">Varia com o volume e a sua localização. Combinamos o prazo já no primeiro contato, pra você organizar o estoque com segurança.</p>
+      </details>
+
+      <details class="bg-brown-800 rounded-xl px-6 py-2 group">
+        <summary class="flex items-center justify-between py-4 font-display font-semibold text-cream-100">
+          Quais as formas de pagamento?
+          <svg class="faq-chevron w-5 h-5 text-gold-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="text-white/55 text-sm leading-relaxed pb-5">Temos condições diferentes pra compra avulsa e pra fornecimento recorrente. Fale com nosso time pra saber a que melhor se encaixa no seu negócio.</p>
+      </details>
+
+      <details class="bg-brown-800 rounded-xl px-6 py-2 group">
+        <summary class="flex items-center justify-between py-4 font-display font-semibold text-cream-100">
+          Vocês vendem para pessoa física, em pequena quantidade?
+          <svg class="faq-chevron w-5 h-5 text-gold-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="text-white/55 text-sm leading-relaxed pb-5">Nosso foco é fornecimento para lanchonetes, hamburguerias, mercados e food service. Fale com a gente pelo WhatsApp pra entender a melhor forma de atendimento pro seu caso.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════ -->
+<section class="bg-gold-500 py-16 md:py-20">
+  <div class="max-w-4xl mx-auto px-5 md:px-10 text-center reveal">
+    <img src="logo-lider-pan-wordmark-transparente.png" alt="Lider Pan" class="h-14 md:h-16 w-auto mx-auto mb-6">
+    <h2 class="font-display font-bold text-3xl md:text-[2.6rem] leading-tight text-ink mb-4">Pronto pra ter um fornecedor de pão em quem confiar?</h2>
+    <p class="text-ink/70 text-lg mb-8">Fale agora com a gente pelo WhatsApp e receba a tabela completa de preços.</p>
+    <a href="https://wa.me/5516991628314?text=Ola!%20Quero%20comecar%20a%20comprar%20pao%20da%20Lider%20Pan%20pro%20meu%20negocio."
+       class="inline-flex items-center gap-2.5 bg-brown-950 hover:bg-brown-900 transition text-cream-50 font-bold px-8 py-4 rounded-xl">
+      <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.2.8.9-3.1-.2-.3C3.9 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="contato" class="bg-brown-950 pt-16 pb-28 md:pb-16">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+    <div>
+      <span class="bg-gold-500 rounded-lg px-3 py-2 inline-flex items-center mb-4">
+        <img src="logo-lider-pan-wordmark-transparente.png" alt="Lider Pan" class="h-7 w-auto">
+      </span>
+      <p class="text-white/70 text-sm leading-relaxed mb-4">Pães para lanches desde 1991. Fábrica própria em Ribeirão Preto, atendendo lanchonetes, hamburguerias, mercados e food service da região.</p>
+      <div class="flex gap-3">
+        <a href="https://www.instagram.com/liderpan.rp/" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+          <svg class="w-4 h-4 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.facebook.com/liderpan.novadelly" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+          <svg class="w-4 h-4 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-4">Navegação</p>
+      <ul class="space-y-2.5 text-sm text-white/55">
+        <li><a href="#diferenciais" class="hover:text-gold-300 transition">Diferenciais</a></li>
+        <li><a href="#como-funciona" class="hover:text-gold-300 transition">Como funciona</a></li>
+        <li><a href="#produtos" class="hover:text-gold-300 transition">Produtos</a></li>
+        <li><a href="#faq" class="hover:text-gold-300 transition">Dúvidas frequentes</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-4">Contato</p>
+      <ul class="space-y-2.5 text-sm text-white/55">
+        <li><a href="https://wa.me/5516991628314" class="hover:text-gold-300 transition">(16) 99162-8314 — WhatsApp</a></li>
+        <li><a href="tel:+551632375335" class="hover:text-gold-300 transition">(16) 3237-5335</a></li>
+        <li><a href="mailto:atendimento@liderpanrp.com" class="hover:text-gold-300 transition">atendimento@liderpanrp.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-4">Endereço</p>
+      <p class="text-sm text-white/55 leading-relaxed">Rua Pará, 215 — Ipiranga<br>Ribeirão Preto, SP<br>14055-010</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-10 pt-6 border-t border-white/10">
+    <p class="text-white/55 text-xs">© 2026 Lider Pan RP. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
